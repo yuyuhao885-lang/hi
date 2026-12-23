@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffefd6">
+  <title>山间一刻 · 番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="timer.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>
+      <svg viewBox="0 0 48 38" aria-hidden="true">
+        <circle cx="32" cy="9" r="7" fill="#ed8551"/>
+        <path d="M1 34 17 6l16 28H1Zm25-14 7-6 14 20H37Z" fill="currentColor"/>
+      </svg>
+      山间一刻
+    </h1>
+    <div class="today">今日专注 <strong id="count">0</strong> 轮</div>
+  </header>
+  <main>
+    <div class="modes" role="group" aria-label="计时模式">
+      <button data-minutes="25" aria-pressed="true">专注</button>
+      <button data-minutes="5" aria-pressed="false">短休息</button>
+      <button data-minutes="15" aria-pressed="false">长休息</button>
+    </div>
+    <div role="timer" id="time" aria-label="剩余时间">25:00</div>
+    <progress id="progress" aria-label="计时进度" max="1" value="0"></progress>
+    <div class="controls">
+      <button id="sound" class="icon" aria-pressed="true" aria-label="提示音" title="关闭提示音">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="on" d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/>
+          <path class="off" d="m16 10 5 5m0-5-5 5"/>
+        </svg>
+      </button>
+      <button id="toggle">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="play" d="M6 4.8Q6 3 8 4l12 7q2 1 0 2L8 20q-2 1-2-1Z"/>
+          <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+        </svg>
+        <span>开始专注</span>
+      </button>
+      <button id="reset" class="icon" aria-label="重置计时" title="重置计时">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 4v6h6M4.5 9A8 8 0 1 1 5 16"/>
+        </svg>
+      </button>
+    </div>
+    <p id="message" role="status"></p>
+  </main>
+</body>
+</html>
