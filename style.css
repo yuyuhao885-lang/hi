@@ -11,7 +11,7 @@ body {
   background: #abd4f1;
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-.coast, .coast picture img, .coast canvas, .coast::after {
+.coast, .coast picture img, .coast::after {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -20,6 +20,18 @@ body {
 }
 .coast { z-index: -1; overflow: hidden; }
 .coast picture img { object-fit: cover; object-position: 77% 72%; }
+#surf {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  object-fit: fill;
+  opacity: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent 2%, #0005 6%, #000 12%);
+}
+#surf.ready { opacity: 1; }
 .walker {
   position: absolute;
   left: 81%;
@@ -311,11 +323,10 @@ button:active, .controls button:active { transform: scale(.95); }
   align-items: center;
   padding: 0 14px;
   color: #fff;
-  background: #062d43c9;
+  background: #0b344ad9;
   border: 1px solid #ffffff66;
   border-radius: 26px;
   box-shadow: 0 5px 25px #04233822;
-  backdrop-filter: blur(14px);
 }
 #ambience-toggle { height: 46px; gap: 8px; font-size: 14px; letter-spacing: .05em; }
 #ambience-toggle svg:first-child {
