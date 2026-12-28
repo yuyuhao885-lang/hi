@@ -3,7 +3,7 @@
 (() => {
   const canvas = document.querySelector(".coast canvas");
   const ctx = canvas.getContext("2d");
-  const image = document.querySelector(".coast img");
+  const image = document.querySelector(".coast picture img");
   const button = document.querySelector("#motion");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   if (!ctx) return;

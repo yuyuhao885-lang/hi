@@ -24,7 +24,7 @@
 <details>
 <summary>海景素材与生成提示词</summary>
 
-两张底图均由内置图像生成工具制作，竖版以横版为参考。反光与飞沫由 `sea.js` 实时绘制。
+两张底图与独立的人物图层均由内置图像生成工具制作，竖版以横版为参考。反光与飞沫由 `sea.js` 实时绘制。
 
 **横版 · coast.png**
 
@@ -33,5 +33,9 @@ Use case: photorealistic-natural. Full bleed background photograph for a calming
 **竖版 · coast-mobile.png**
 
 Use case: photorealistic-natural. Recompose this same beach photograph as a tall 9:19 portrait mobile wallpaper. Extend lots of open blue sky above. Horizon at 56 percent from top. Keep the small sailboat visible on the left near the horizon, the pine headland on the far right, the translucent turquoise breaking wave and white foam on wet sand at the bottom. Crisp realistic detail, sparkling sunlight, same colors. Upper half is clean blue sky, with small white clouds only at edges, negative space for future dark type. No writing, graphics or interface.
+
+**人物 · walker.png**
+
+Use case: photorealistic-natural. A transparent full-length cutout photograph for compositing as a SMALL distant secondary figure walking on the beach. One adult East Asian man aged 29, clean-cut handsome refined gentle features, neat short black hair, thin dark wire-frame eyeglasses, clean shaven, calm slight smile, broad shoulders, athletic muscular build, strong arms. Wearing a plain close-fitting opaque ivory athletic crew-neck T-shirt with short sleeves fitted around the biceps, natural fabric tension and subtle side light defining the athletic chest, tapered waist and muscular shoulders through the cloth, dark navy tailored chino shorts just above the knees, a simple watch, barefoot. Natural relaxed walking stride, head slightly turned towards the sea looking to the viewer's LEFT, three-quarter front view, body turned toward the LEFT of the image and slightly toward camera. Both hands relaxed and visible, feet walking on level ground. Show entire body from top of hair to toes with a small clear margin, tall portrait oriented. Realistic candid travel photography, sun from upper viewer's left, natural blue sky fill, warm reflected sand light, camera slightly above eye level. No background, no ground, no props, no cast shadow on ground, no type or logos. Fully transparent alpha background.
 
 </details>

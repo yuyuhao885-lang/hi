@@ -11,7 +11,7 @@ body {
   background: #abd4f1;
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-.coast, .coast img, .coast canvas, .coast::after {
+.coast, .coast picture img, .coast canvas, .coast::after {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -19,7 +19,34 @@ body {
   pointer-events: none;
 }
 .coast { z-index: -1; overflow: hidden; }
-.coast img { object-fit: cover; }
+.coast picture img { object-fit: cover; }
+.walker {
+  position: absolute;
+  height: min(35%, 27vw);
+  bottom: 9%;
+  left: 85%;
+  transform: translateX(-50%);
+}
+.walker img { position: relative; display: block; height: 100%; }
+.walker::before, .walker::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.walker::before {
+  inset: 0;
+  background: url("walker.png") center / contain no-repeat;
+  filter: brightness(0) blur(3px);
+  opacity: .33;
+  transform-origin: 56% 99%;
+  transform: matrix(1, 0, -.44, -.12, 0, 0);
+}
+.walker::after {
+  inset: 91% 0 -3%;
+  background:
+    radial-gradient(ellipse 11% 9% at 42% 19%, #492a1b85, transparent),
+    radial-gradient(ellipse 16% 12% at 58% 68%, #422018b5, transparent);
+}
 .coast::after {
   content: "";
   background: linear-gradient(#ecf8ff47, #f1fbff27 34%, transparent 52%);
@@ -189,6 +216,7 @@ button:active, .controls button:active { transform: scale(.95); }
   padding: 9px 18px;
 }
 @media (max-aspect-ratio: 4/5) {
+  .walker { left: 79%; height: min(27%, 55vw); bottom: 6%; }
   .coast::after { background: linear-gradient(#daefff8c, #cbeaff42 40%, transparent 60%); }
   main { padding-top: max(76px, 15svh); }
   #time { margin: 2.4svh 0 2.8svh; font-size: min(29vw, 17svh, 180px); }
