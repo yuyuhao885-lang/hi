@@ -20,6 +20,13 @@ body {
 }
 .coast { z-index: -1; overflow: hidden; }
 .coast picture img { object-fit: cover; object-position: 77% 72%; }
+#pines, #reflections, .gull {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.gull { width: 88px; height: 88px; }
 #surf {
   position: absolute;
   bottom: 0;
@@ -29,9 +36,9 @@ body {
   object-fit: fill;
   opacity: 0;
   pointer-events: none;
-  mask-image: linear-gradient(transparent 2%, #0005 6%, #000 12%);
 }
 #surf.ready { opacity: 1; }
+#surf:not(.ready) + #reflections { visibility: hidden; }
 .walker {
   position: absolute;
   left: 81%;

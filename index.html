@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="style.css">
   <script src="timer.js" defer></script>
   <script src="ambience.js" defer></script>
+  <script src="pines.js" defer></script>
+  <script src="gulls.js" defer></script>
   <script src="sea.js" defer></script>
   <script src="walker.js" defer></script>
 </head>
@@ -17,7 +19,9 @@
       <source media="(max-aspect-ratio: 4/5)" srcset="coast-mobile.png">
       <img src="coast.png" alt="" fetchpriority="high">
     </picture>
+    <canvas id="pines"></canvas>
     <video id="surf" src="surf.mp4" poster="surf-poster.jpg" muted loop playsinline preload="none" disablepictureinpicture></video>
+    <canvas id="reflections"></canvas>
     <div class="walker">
       <div class="shadow"></div>
       <div class="reflection"></div>
@@ -51,7 +55,7 @@
           <button id="default-size">恢复默认</button>
         </div>
       </div>
-      <button id="motion" class="tool" aria-pressed="true" aria-label="海浪动效" title="关闭海浪动效" hidden>
+      <button id="motion" class="tool" aria-pressed="true" aria-label="海景动效" title="暂停海景动效" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M2 7q2.5 2 5 0t5 0 5 0 5 0M2 12q2.5 2 5 0t5 0 5 0 5 0M2 17q2.5 2 5 0t5 0 5 0 5 0"/>
           <path class="off" d="M3 3l18 18"/>
