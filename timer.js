@@ -51,7 +51,7 @@ function chime() {
     const gain = audio.createGain();
     tone.frequency.value = frequency;
     gain.gain.setValueAtTime(0, start);
-    gain.gain.linearRampToValueAtTime(0.12, start + 0.02);
+    gain.gain.linearRampToValueAtTime(0.035, start + 0.05);
     gain.gain.exponentialRampToValueAtTime(0.0001, start + 1);
     tone.connect(gain).connect(audio.destination);
     tone.start(start);
@@ -71,6 +71,7 @@ function render() {
   progress.value = 1 - remaining / duration;
   progress.parentElement.style.setProperty("--elapsed", progress.value * 100 + "%");
   toggle.classList.toggle("running", Boolean(deadline));
+  document.body.classList.toggle("focusing", Boolean(deadline) && mode === modes[0]);
   toggle.querySelector("span").textContent = deadline ? "暂停" :
     remaining === 0 ? "再来一轮" : remaining < duration ? "继续" :
     mode === modes[0] ? "开始专注" : "开始休息";

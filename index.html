@@ -7,6 +7,7 @@
   <title>海岸一刻 · 番茄钟</title>
   <link rel="stylesheet" href="style.css">
   <script src="timer.js" defer></script>
+  <script src="ambience.js" defer></script>
   <script src="sea.js" defer></script>
   <script src="walker.js" defer></script>
 </head>
@@ -95,5 +96,23 @@
     </div>
     <p id="message" role="status"></p>
   </main>
+  <div class="ambience" role="group" aria-label="海岸环境声">
+    <audio id="shore-audio" src="coast.mp3" loop preload="none"></audio>
+    <button id="ambience-toggle" aria-pressed="false" aria-label="海岸声" title="播放海浪、海风和远处的海鸥声">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 10v4m5-9v14M12 2v20m5-15v10m5-7v4"/>
+      </svg>
+      海岸声
+      <svg viewBox="0 0 24 24" class="playback" aria-hidden="true">
+        <path class="on" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+        <path class="off" d="M6 4.8Q6 3 8 4l12 7q2 1 0 2L8 20q-2 1-2-1Z"/>
+      </svg>
+    </button>
+    <div class="volume">
+      <input type="range" id="shore-volume" aria-label="海岸声音量" min="0" max="100" value="25">
+      <output for="shore-volume" id="volume-value">25%</output>
+    </div>
+    <span role="status" id="audio-status"></span>
+  </div>
 </body>
 </html>
