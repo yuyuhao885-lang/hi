@@ -31,10 +31,14 @@
     sceneWidth = w;
     sceneHeight = h;
     const { horizon, crest } = w > h ? wide : tall;
+    const [left, top] = getComputedStyle(image).objectPosition.split(" ").map(v => parseFloat(v) / 100);
+    const inWater = point => w > h
+      ? point.x < w * .76 || point.x > w * .86
+      : point.x < w * .63 || point.x > w * .79;
     const dpr = Math.min(devicePixelRatio, 2);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, (width - w) * dpr / 2, (height - h) * dpr / 2);
+    ctx.setTransform(dpr, 0, 0, dpr, (width - w) * dpr * left, (height - h) * dpr * top);
 
     function wave(x) {
       const i = Math.floor(x * 10);
@@ -45,13 +49,13 @@
       const y = horizon + .007 + random() * (wave(x) - horizon - .008);
       return { x: x * w, y: y * h, size: .45 + random() * 1.7,
         phase: phase(), rate: 2 + random() * 4, intensity: x < .16 ? 1 : .55 };
-    });
+    }).filter(inWater);
     drops = Array.from({ length: 380 }, () => {
       const x = random() * .98;
       return { x: x * w, y: (wave(x) + random() * .011) * h,
         speed: (40 + random() * 68) * Math.min(1, w / 1100),
         phase: random(), size: .35 + random() * .9 };
-    });
+    }).filter(inWater);
     restart();
   }
 
