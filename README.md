@@ -1,8 +1,8 @@
-# 山间一刻
+# 海岸一刻
 
 一个可以离线使用的中文番茄钟。选一段时间，专心做一件事。
 
-![山间一刻番茄钟界面](preview.png)
+![海岸一刻桌面预览](preview.png)
 
 ## 使用方法
 
@@ -11,9 +11,27 @@
 1. 选择「专注」计时 25 分钟，或选择 5 分钟的短休息、15 分钟的长休息。
 2. 点击中间的按钮开始、暂停或继续。左侧按钮控制提示音，右侧按钮重置计时。切换模式会重置当前倒计时。
 3. 每完成一次专注，右上角的轮数加一。休息时间不计入统计。
+4. 点击右上角的波浪图标可开关海面反光和浪花飞沫。支持全屏的浏览器还会显示全屏按钮。
 
 计时期间请保持页面打开。刷新或关闭页面会结束当前计时。浏览器限制后台活动时，提示音可能延后。
 
 ## 数据与实现
 
-页面使用原生 HTML、CSS、JavaScript 和 SVG，不加载外部资源。今日轮数通过浏览器的 `localStorage` 保存在本机，按本地日期更新。若浏览器限制本地文件存储，统计只在当前页面有效。
+页面使用原生 HTML、CSS、JavaScript 和 Canvas，不加载外部资源。横屏与竖屏使用分别构图的本地海岸图像。开启系统的“减少动态效果”后，海面动效默认关闭。切换到后台时，页面会暂停绘制动效。
+
+今日轮数通过浏览器的 `localStorage` 保存在本机，按本地日期更新。若浏览器限制本地文件存储，统计只在当前页面有效。
+
+<details>
+<summary>海景素材与生成提示词</summary>
+
+两张底图均由内置图像生成工具制作，竖版以横版为参考。反光与飞沫由 `sea.js` 实时绘制。
+
+**横版 · coast.png**
+
+Use case: photorealistic-natural. Full bleed background photograph for a calming focus timer. Wide landscape 16:10. A breathtaking sunlit Mediterranean cove photographed from the water's edge. Crystal clear turquoise sea, a small breaking translucent aquamarine wave curling across the lower third, intricate white foam lapping diagonally from lower left onto warm wet fine sand in the right foreground. Bright sparkling points of sun on water to the left. A softly receding rocky headland covered in dark green coastal pines at far right. A single small white sailboat far out at the left third. Upper 56 percent beautiful clean expanse of airy graduated blue sky with a few fluffy sunlight-edged white clouds along the far sides, clear calm light blue negative space in the top center and middle for future dark type. Horizon straight at 56% from top. Warm morning sunshine from off-frame left, luminous natural colors, alive, tranquil, tactile, crisp fine detail and depth, premium editorial travel photography on a full-frame camera, 32mm f/8, fast shutter. No people, no writing, no graphics, no interface elements, no borders or watermark, no exaggerated HDR.
+
+**竖版 · coast-mobile.png**
+
+Use case: photorealistic-natural. Recompose this same beach photograph as a tall 9:19 portrait mobile wallpaper. Extend lots of open blue sky above. Horizon at 56 percent from top. Keep the small sailboat visible on the left near the horizon, the pine headland on the far right, the translucent turquoise breaking wave and white foam on wet sand at the bottom. Crisp realistic detail, sparkling sunlight, same colors. Upper half is clean blue sky, with small white clouds only at edges, negative space for future dark type. No writing, graphics or interface.
+
+</details>

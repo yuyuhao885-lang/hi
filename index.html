@@ -3,21 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffefd6">
-  <title>山间一刻 · 番茄钟</title>
+  <meta name="theme-color" content="#a5d2f6">
+  <title>海岸一刻 · 番茄钟</title>
   <link rel="stylesheet" href="style.css">
   <script src="timer.js" defer></script>
+  <script src="sea.js" defer></script>
 </head>
 <body>
+  <div class="coast" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="coast-mobile.png">
+      <img src="coast.png" alt="" fetchpriority="high">
+    </picture>
+    <canvas></canvas>
+  </div>
   <header>
     <h1>
-      <svg viewBox="0 0 48 38" aria-hidden="true">
-        <circle cx="32" cy="9" r="7" fill="#ed8551"/>
-        <path d="M1 34 17 6l16 28H1Zm25-14 7-6 14 20H37Z" fill="currentColor"/>
+      <svg viewBox="0 0 44 38" aria-hidden="true">
+        <circle cx="24" cy="13" r="9" fill="#fff5d8"/>
+        <path d="M3 22C16 25 21 11 41 19M3 29C16 32 21 18 41 26M12 35C20 33 28 27 38 32" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
       </svg>
-      山间一刻
+      海岸一刻
     </h1>
-    <div class="today">今日专注 <strong id="count">0</strong> 轮</div>
+    <div class="tools">
+      <div class="today">今日专注 <strong id="count">0</strong> 轮</div>
+      <button id="motion" class="tool" aria-pressed="true" aria-label="海浪动效" title="关闭海浪动效" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 7q2.5 2 5 0t5 0 5 0 5 0M2 12q2.5 2 5 0t5 0 5 0 5 0M2 17q2.5 2 5 0t5 0 5 0 5 0"/>
+          <path class="off" d="M3 3l18 18"/>
+        </svg>
+      </button>
+      <button id="fullscreen" class="tool" aria-label="进入全屏" title="进入全屏" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="expand" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+          <path class="collapse" d="M9 4v5H4m11-5v5h5m0 6h-5v5M4 15h5v5"/>
+        </svg>
+      </button>
+    </div>
   </header>
   <main>
     <div class="modes" role="group" aria-label="计时模式">
@@ -25,8 +47,8 @@
       <button data-minutes="5" aria-pressed="false">短休息</button>
       <button data-minutes="15" aria-pressed="false">长休息</button>
     </div>
-    <div role="timer" id="time" aria-label="剩余时间">25:00</div>
-    <progress id="progress" aria-label="计时进度" max="1" value="0"></progress>
+    <div role="timer" id="time" aria-label="剩余时间"><span>25</span><span class="colon">:</span><span>00</span></div>
+    <div class="track"><progress id="progress" aria-label="计时进度" max="1" value="0"></progress></div>
     <div class="controls">
       <button id="sound" class="icon" aria-pressed="true" aria-label="提示音" title="关闭提示音">
         <svg viewBox="0 0 24 24" aria-hidden="true">

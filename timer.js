@@ -2,6 +2,7 @@
 
 const modes = [...document.querySelectorAll("[data-minutes]")];
 const time = document.querySelector("#time");
+const [minuteText, , secondText] = time.children;
 const progress = document.querySelector("#progress");
 const toggle = document.querySelector("#toggle");
 const sound = document.querySelector("#sound");
@@ -61,9 +62,14 @@ function chime() {
 function render() {
   const seconds = Math.ceil(remaining / 1000);
   const digits = n => String(n).padStart(2, "0");
-  time.textContent = digits(Math.floor(seconds / 60)) + ":" + digits(seconds % 60);
-  document.title = time.textContent + " · " + mode.textContent + " | 山间一刻";
+  const minutes = digits(Math.floor(seconds / 60));
+  const secs = digits(seconds % 60);
+  if (minuteText.textContent !== minutes) minuteText.textContent = minutes;
+  if (secondText.textContent !== secs) secondText.textContent = secs;
+  const title = time.textContent + " · " + mode.textContent + " | 海岸一刻";
+  if (document.title !== title) document.title = title;
   progress.value = 1 - remaining / duration;
+  progress.parentElement.style.setProperty("--elapsed", progress.value * 100 + "%");
   toggle.classList.toggle("running", Boolean(deadline));
   toggle.querySelector("span").textContent = deadline ? "暂停" :
     remaining === 0 ? "再来一轮" : remaining < duration ? "继续" :
@@ -130,5 +136,19 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 setInterval(() => updateCount(), 60000);
+const fullscreen = document.querySelector("#fullscreen");
+fullscreen.hidden = !document.fullscreenEnabled;
+fullscreen.addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    message.textContent = "当前浏览器未允许全屏。";
+  }
+});
+document.addEventListener("fullscreenchange", () => {
+  fullscreen.title = document.fullscreenElement ? "退出全屏" : "进入全屏";
+  fullscreen.setAttribute("aria-label", fullscreen.title);
+});
 updateCount();
 render();
