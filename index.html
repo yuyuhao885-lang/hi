@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="timer.js" defer></script>
   <script src="sea.js" defer></script>
+  <script src="walker.js" defer></script>
 </head>
 <body>
   <div class="coast" aria-hidden="true">
@@ -16,6 +17,11 @@
       <img src="coast.png" alt="" fetchpriority="high">
     </picture>
     <canvas></canvas>
+    <div class="walker">
+      <div class="shadow"></div>
+      <div class="reflection"></div>
+      <img src="walker.png" alt="">
+    </div>
   </div>
   <header>
     <h1>
@@ -26,7 +32,24 @@
       海岸一刻
     </h1>
     <div class="tools">
-      <div class="today">今日专注 <strong id="count">0</strong> 轮</div>
+      <div class="today">今日<span>专注</span> <strong id="count">0</strong> 轮</div>
+      <button class="tool" id="size-button" popovertarget="size-panel" aria-label="人物大小" title="人物大小">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="6" r="3.4"/>
+          <path d="M2.5 20v-2a6.5 6.5 0 0 1 13 0v2M20 4v16m-2.5-13.5L20 4l2.5 2.5m-5 11L20 20l2.5-2.5"/>
+        </svg>
+      </button>
+      <div id="size-panel" popover>
+        <div class="size-row">
+          <label for="person-size">人物大小</label>
+          <output for="person-size" id="size-value">100%</output>
+        </div>
+        <input id="person-size" type="range" min="0" max="175" step="1" value="100">
+        <div class="size-row">
+          <button id="hide-person">隐藏人物</button>
+          <button id="default-size">恢复默认</button>
+        </div>
+      </div>
       <button id="motion" class="tool" aria-pressed="true" aria-label="海浪动效" title="关闭海浪动效" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M2 7q2.5 2 5 0t5 0 5 0 5 0M2 12q2.5 2 5 0t5 0 5 0 5 0M2 17q2.5 2 5 0t5 0 5 0 5 0"/>
