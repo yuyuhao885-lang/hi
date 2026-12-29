@@ -48,6 +48,17 @@ Use case: photorealistic-natural. Recompose this same beach photograph as a tall
 
 **人物 · walker.png**
 
+内置图像生成工具以[上一版人物](https://github.com/yuyuhao885-lang/hi/blob/dd822c5ed6724c19817bb27b43fed9c0affa3d72/walker.png)为参考，保留短发、细框眼镜和白 T 恤，调整站姿、衣料和光线。前脚是缩放锚点，两条腿分别投影到沙面。
+
+本次编辑提示词
+
+Use case: identity-preserve
+Retain the exact identity of this adult man including the recognizable face, fine wire-frame round glasses, nose, well-defined brow and jaw. Make a new candid full-length photo of him strolling at the seaside, isolated on transparent alpha.
+Change the pose. One hand rests casually inside his shorts pocket on the viewer's right, wrist and watch visible. The arm on the viewer's left swings freely with his stride. Comfortable natural athletic posture, slight counter-rotation of shoulders and hips, foot on the viewer's right planted flat one step forward, trailing heel just lifting. Relaxed three-quarter gaze toward the viewer's left, slight closed-mouth smile and a little squint in the bright sun. Defined athletic shoulders, clean-shaven, much shorter black hair with tapered temples and a neat textured short top catching the breeze. Handsome, masculine and quietly confident. Fully dressed in a fresh solid white opaque short-sleeved cotton crew-neck T-shirt, fitted around upper arms, with a little room at waist and natural folds moving slightly in the sea breeze. Plain deep navy tailored above-knee shorts, subtle black watch, barefoot.
+Professional editorial photography, highly realistic eyes behind the lenses, detailed hair and lightly sun-kissed skin, bright natural sun from high left, sky bounce in cool shadows and warm reflected light from the sand. Tall 1:2 vertical canvas. Entire body visible centered, tiny clear margins from head to toes. True transparent background. No scenery, ground, cast shadow, outline, logo, text or other objects.
+
+原始人物提示词
+
 Use case: photorealistic-natural. A transparent full-length cutout photograph for compositing as a SMALL distant secondary figure walking on the beach. One adult East Asian man aged 29, clean-cut handsome refined gentle features, neat short black hair, thin dark wire-frame eyeglasses, clean shaven, calm slight smile, broad shoulders, athletic muscular build, strong arms. Wearing a plain close-fitting opaque ivory athletic crew-neck T-shirt with short sleeves fitted around the biceps, natural fabric tension and subtle side light defining the athletic chest, tapered waist and muscular shoulders through the cloth, dark navy tailored chino shorts just above the knees, a simple watch, barefoot. Natural relaxed walking stride, head slightly turned towards the sea looking to the viewer's LEFT, three-quarter front view, body turned toward the LEFT of the image and slightly toward camera. Both hands relaxed and visible, feet walking on level ground. Show entire body from top of hair to toes with a small clear margin, tall portrait oriented. Realistic candid travel photography, sun from upper viewer's left, natural blue sky fill, warm reflected sand light, camera slightly above eye level. No background, no ground, no props, no cast shadow on ground, no type or logos. Fully transparent alpha background.
 
 </details>
