@@ -10,36 +10,36 @@
   const cycle = 55;
   const pines = createPines(document.querySelector("#pines"), photo);
   const gulls = createGulls(coast);
+  const sky = createSky(coast, photo);
+  const shore = createShoreline(surf);
   const reflections = document.querySelector("#reflections");
   const water = reflections.getContext("2d");
   const mirror = document.createElement("canvas");
   // 两张底图中船底、礁石与海面相接的轮廓。水面从海平线延伸到前景。
-  const landscape = [[248, 500], [251, 506], [298, 506], [303, 500],
+  const landscape = [[0, 500],
     [1006, 500], [1008, 502], [1100, 503], [1240, 505], [1334, 506],
     [1439, 510], [1434, 513], [1427, 521], [1451, 522], [1504, 525], [1586, 527]];
-  const vertical = [[100, 1103], [102, 1108], [138, 1108], [141, 1103],
+  const vertical = [[0, 1103],
     [527, 1103], [531, 1105], [588, 1106], [674, 1107], [730, 1108],
     [788, 1110], [784, 1113], [780, 1117], [795, 1118], [830, 1120], [863, 1121]];
   let enabled = !reduced.matches;
   let animation, last, time = 0;
 
-  // 在布局变化时采样船身与礁石。反射随离岸距离逐渐减弱。
+  // 在布局变化时采样礁石。反射随离岸距离逐渐减弱。
   function sampleReflections(coastLine) {
     const level = coastLine[0][1];
     const height = coastLine === landscape ? 1 : .7;
     const ctx = mirror.getContext("2d");
     mirror.width = reflections.width;
     mirror.height = reflections.height;
-    for (let i = 1; i < coastLine.length; i++) {
-      if (i !== 2 && i < 5) continue;
+    for (let i = 2; i < coastLine.length; i++) {
       const [start, y] = coastLine[i - 1];
       const [end, bottom] = coastLine[i];
       if (end <= start) continue;
-      const boat = i === 2;
-      const reach = height * (boat ? 10 : 7 + 14 * (start / photo.naturalWidth) ** 6);
+      const reach = height * (7 + 14 * (start / photo.naturalWidth) ** 6);
       ctx.setTransform(1, (bottom - y) / (end - start), 0, 1, start, y - level);
       for (let row = 0; row < reach; row++) {
-        const sample = (boat ? 5 : 2) * row + 2;
+        const sample = 2 * row + 2;
         ctx.globalAlpha = .62 * (1 - row / reach) ** 2;
         ctx.drawImage(photo, start, y - sample, end - start, 2, 0, row, end - start, 1.2);
       }
@@ -93,6 +93,9 @@
     reflect(time);
     pines.resize(portrait, scale, left, top);
     gulls.resize(w, h, horizon);
+    sky.resize(portrait, scale, left, top, horizon, w, h);
+    coastScenes.resize(w, h, horizon);
+    shore.resize();
     if (enabled && !surf.error) surf.classList.add("ready");
   }
 
@@ -111,6 +114,9 @@
     time += dt;
     reflect(time);
     const wind = pines.draw(time, dt);
+    sky.draw(time, wind);
+    coastScenes.draw(time);
+    shore.draw(time, wind, dt);
     gulls.draw(time, wind);
   }
 
@@ -119,7 +125,7 @@
     surf.pause();
   }
 
-  // 一个 55 秒的环境声循环对应三个画面循环。只在恢复或跳转时对齐。
+  // 只在恢复或跳转时对齐音画，避免拖动播放进度打断一波浪。
   function alignToSound() {
     if (sound.paused || !enabled || document.hidden || !Number.isFinite(surf.duration)) return;
     const target = sound.currentTime % surf.duration;
@@ -178,8 +184,14 @@
   new ResizeObserver(layout).observe(coast);
   layout();
   indicate();
-  // 先显示静态首帧，等底图与人物解码完毕再播放，避免首屏同时解码多个大文件。
+  // 先让浏览器合成首帧的树梢、人物和云影，再开始播放海浪。
   if (enabled && !document.hidden) surf.preload = "auto";
   Promise.allSettled([photo.decode(), document.querySelector(".walker img").decode()])
-    .then(() => requestAnimationFrame(() => requestAnimationFrame(update)));
+    .then(() => requestAnimationFrame(() => {
+      if (!enabled || document.hidden || !surf.paused) return;
+      const wind = pines.draw(time, 0);
+      sky.draw(time, wind);
+      shore.draw(time, wind, 0);
+      requestAnimationFrame(() => requestAnimationFrame(update));
+    }));
 })();

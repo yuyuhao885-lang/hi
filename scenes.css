@@ -1,0 +1,195 @@
+/* 光线只调节海景，计时与控件保持清晰。 */
+.vista, .sky-light, #stars, #sunpath {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.vista { --sun-x: 17%; overflow: hidden; z-index: -1; isolation: isolate; }
+.coast { z-index: 0; filter: brightness(var(--cloud-light, 1)); }
+.sky-light { bottom: auto; height: var(--horizon); }
+.orb, #sunpath, #stars { display: none; }
+#sunpath { top: var(--horizon); left: calc(var(--sun-x) - 17%); mix-blend-mode: screen; }
+#stars { width: 100%; height: 100%; }
+body[data-scene=dawn] .coast { filter: url(#dawn-light) brightness(var(--cloud-light, 1)); }
+body[data-scene=sunset] .coast { filter: url(#sunset-light) brightness(var(--cloud-light, 1)); }
+body[data-scene=night] .coast { filter: url(#night-light) brightness(var(--cloud-light, 1)); }
+body[data-scene=dawn] .sky-light {
+  background: radial-gradient(ellipse 62% 65% at var(--sun-x) 81%, #ffdeaab5, transparent 80%),
+    linear-gradient(#9e9cd329, #ffceba4a 84%, #ffedd044);
+}
+body[data-scene=sunset] .sky-light {
+  background: radial-gradient(ellipse 65% 58% at var(--sun-x) 85%, #ffab4fb5, #ff865674 43%, transparent 85%),
+    linear-gradient(#51487563, #de76744a 62%, #ff966331);
+}
+body[data-scene=night] .sky-light {
+  background: radial-gradient(ellipse at var(--sun-x) 49%, #7da7cf3b, transparent 46%),
+    linear-gradient(#031534ce, #12275230 78%, transparent);
+}
+body[data-scene=night] #stars { display: block; }
+body:not([data-scene=day]) #sunpath,
+body:not([data-scene=day]) .orb { display: block; }
+.orb {
+  position: absolute;
+  top: 74%;
+  left: var(--sun-x);
+  width: clamp(24px, 4.2vw, 84px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: #fffce0;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #fff9cb, 0 0 36px 15px #ffdfa6a1, 0 0 90px 25px #ffd39794;
+  opacity: .8;
+}
+body[data-scene=sunset] .orb { top: 82%; opacity: .96; }
+body[data-scene=night] .orb {
+  top: 46%;
+  width: clamp(19px, 2.9vw, 66px);
+  background: radial-gradient(ellipse at 67% 35%, #a6bfd9a6, transparent 25%),
+    radial-gradient(ellipse at 57% 70%, #acc2dbbd, transparent 32%),
+    radial-gradient(circle at 35% 36%, #fffdf0 4%, #e9f6ff 45%, #a8c9e6);
+  box-shadow: 0 0 12px #f4fcff88, 0 0 35px 10px #cfeaff57, 0 0 90px 25px #bddef93b;
+  opacity: .96;
+}
+body[data-scene=night] { --ink: #eef9ff; background: #0b213d; }
+body[data-scene=night] :is(.modes,.icon,.tool:hover) { background: #152f4ea3; }
+body[data-scene=night] :is(#toggle,.modes button[aria-pressed=true]) { color: #0d3047; background: #eaf6ff; }
+body[data-scene=night] #time { text-shadow: 0 2px 24px #01163340; }
+body[data-scene=night] .track::after { border-color: #4b788d; }
+body[data-scene=night] .today { border-color: #ffffff36; }
+body[data-scene=night] h1 path { stroke: currentColor; }
+#message { color: #092e47; }
+.today { border-radius: 0; min-height: 23px; }
+#mix-button { width: 29px; height: 36px; margin-right: -5px; }
+#mix-button svg { width: 17px; }
+#scenery {
+  position: absolute;
+  right: 4vw;
+  bottom: max(18px, 4svh, env(safe-area-inset-bottom));
+  background: #0b344ac2;
+  border: 1px solid #ffffff66;
+  color: white;
+  box-shadow: 0 5px 25px #04233822;
+  width: 46px;
+  height: 46px;
+}
+#scenery:hover { background: #0b344ae6; }
+#hint {
+  position: fixed;
+  inset: auto 0 8% 0;
+  width: max-content;
+  max-width: 92vw;
+  margin-inline: auto;
+  padding: 9px 17px;
+  color: white;
+  background: #092e47bf;
+  border-radius: 32px;
+  pointer-events: none;
+  opacity: 0;
+  font-size: 13px;
+}
+#hint:not(:empty) { animation: hint 2.6s ease both; }
+@keyframes hint {
+  0%, 100% { opacity: 0; }
+  15%, 75% { opacity: 1; }
+}
+header, .modes, #time, .track, .controls, .ambience, #scenery, #message {
+  transition: opacity .28s, visibility .28s;
+}
+body:is(.immersed, .scenic) :is(header, .modes, .track, .controls, .ambience, #scenery, #message),
+body.scenic #time {
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition-duration: .7s;
+}
+body:is(.immersed, .scenic) { cursor: none; }
+#preferences {
+  position: fixed;
+  inset: calc(clamp(16px, 3.5svh, 48px) + 50px) 4vw auto auto;
+  width: min(376px, 94vw);
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 14px 20px 18px;
+  border: 1px solid #ffffffd1;
+  border-radius: 24px;
+  background: #f3fafff7;
+  backdrop-filter: blur(18px);
+  color: #092e47;
+  box-shadow: 0 12px 50px #092e4733, 0 2px 6px #0d476718;
+}
+#preferences button:focus-visible { outline-color: #067d85; box-shadow: none; }
+.panel-top, .panels, .option { display: flex; align-items: center; }
+.panel-top, .option { justify-content: space-between; }
+.panel-top { margin-bottom: 15px; }
+.panel-top .tool { margin-right: -7px; width: 34px; height: 34px; }
+.panel-top .tool:hover { background: #dbeef5; }
+.panels { padding: 3px; background: #092e4710; border-radius: 22px; width: 82%; }
+.panels button { flex: 1; height: 32px; font-size: 14px; }
+.panels button[aria-pressed=true] { background: white; font-weight: 600; box-shadow: 0 1px 5px #092e4712; }
+#appearance h3 { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
+.swatches { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 15px; }
+.swatches button { display: block; font-size: 13px; border-radius: 12px; }
+.swatches button::before {
+  content: "";
+  display: block;
+  height: 52px;
+  margin: 3px 0 5px;
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at 28% 40%, var(--sun) 0 8%, transparent 9%),
+    linear-gradient(166deg,transparent 78%,var(--beach) 79%),
+    linear-gradient(var(--sky), var(--haze) 60%,var(--sea) 61% 75%,var(--foam) 88%);
+}
+[data-light=dawn] { --sun: #fff9cb; --beach: #e6be98; --sky: #94b3d7; --haze: #ffdfbd; --sea: #5b92a8; --foam: #eae9d9; }
+[data-light=day] { --sun: #fffde5; --beach: #e1b48c; --sky: #4c9ee6; --haze: #d7f3ff; --sea: #097bad; --foam: #7df5e8; }
+[data-light=sunset] { --sun: #fff2b6; --beach: #ad7861; --sky: #83598b; --haze: #ffad66; --sea: #914e5e; --foam: #ffc586; }
+[data-light=night] { --sun: #eff6ff; --beach: #35526c; --sky: #121b3b; --haze: #365889; --sea: #082943; --foam: #719cc5; }
+.swatches [aria-pressed=true] { color: #00656e; font-weight: 600; }
+.swatches [aria-pressed=true]::before { outline: 2px solid #00747b; outline-offset: 2px; }
+.option { padding: 12px 0; border-top: 1px solid #0a47531c; font-size: 14px; cursor: pointer; }
+.option:last-child { padding-bottom: 0; }
+.option small { display: block; margin-top: 4px; color: #496779; font-size: 12px; }
+.option input {
+  appearance: none;
+  margin: 0;
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  padding: 3px;
+  background: #bdd0dc;
+  cursor: pointer;
+}
+.option input::before { content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: white; }
+.option input:checked { background: #00737c; }
+.option input:checked::before { transform: translateX(16px); }
+@media (max-aspect-ratio: 4/5), (max-width: 720px) {
+  .vista { --sun-x: 9%; }
+  body:is([data-scene=dawn],[data-scene=sunset]) .orb { top: 89%; }
+}
+@media (max-width: 600px) {
+  #preferences { inset-inline: 3vw; padding-inline: 16px; }
+  #scenery { width: 40px; height: 40px; bottom: max(11px, env(safe-area-inset-bottom)); }
+  .ambience { padding-inline: 10px; }
+  .today span { display: none; }
+  .today { padding-right: 8px; margin-right: 2px; }
+  .tool { width: 33px; }
+  header { padding-inline: 3vw; }
+  #shore-volume { width: clamp(44px, 16vw, 92px); }
+  h1 { gap: 6px; }
+}
+@media (max-width: 355px) {
+  .today { display: none; }
+  .volume { padding-left: 6px; margin-left: 4px; }
+  #shore-volume { width: 40px; }
+  .ambience { left: 3vw; }
+  #scenery { right: 3vw; }
+}
+@media (max-height: 590px) {
+  #preferences { top: 9px; max-height: calc(100dvh - 18px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  header, .modes, #time, .track, .controls, .ambience, #scenery, #message { transition: none !important; }
+  #hint:not(:empty) { animation-timing-function: step-end; }
+}

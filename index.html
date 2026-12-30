@@ -6,15 +6,36 @@
   <meta name="theme-color" content="#a5d2f6">
   <title>海岸一刻 · 番茄钟</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sky.css">
+  <link rel="stylesheet" href="scenes.css">
+  <link rel="stylesheet" href="timing.css">
+  <link rel="stylesheet" href="mixer.css">
   <script src="timer.js" defer></script>
   <script src="ambience.js" defer></script>
   <script src="pines.js" defer></script>
   <script src="gulls.js" defer></script>
+  <script src="sky.js" defer></script>
+  <script src="scenes.js" defer></script>
+  <script src="shoreline.js" defer></script>
   <script src="sea.js" defer></script>
   <script src="walker.js" defer></script>
 </head>
 <body>
-  <div class="coast" aria-hidden="true">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <filter id="dawn-light" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".81 .29 .05 0 .015  .07 .76 .1 0 .035  .06 .14 .64 0 .105  0 0 0 1 0"/>
+      </filter>
+      <filter id="sunset-light" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".79 .32 .02 0 .02  .2 .49 .1 0 .012  .09 .05 .47 0 .105  0 0 0 1 0"/>
+      </filter>
+      <filter id="night-light" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".27 .025 -.068 0 .005  .12 .26 -.018 0 .014  .061 .208 .226 0 .035  0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
+  <div class="vista" aria-hidden="true">
+   <div class="coast">
     <picture>
       <source media="(max-aspect-ratio: 4/5)" srcset="coast-mobile.png">
       <img src="coast.png" alt="" fetchpriority="high">
@@ -27,8 +48,13 @@
         <div class="shadow"></div>
         <div class="reflection"></div>
         <img src="walker.png" alt="">
+        <canvas id="portrait"></canvas>
+        <canvas id="wash"></canvas>
       </div>
     </div>
+   </div>
+   <div class="sky-light"><canvas id="stars"></canvas><div class="orb"></div></div>
+   <canvas id="sunpath"></canvas>
   </div>
   <header>
     <h1>
@@ -39,7 +65,7 @@
       海岸一刻
     </h1>
     <div class="tools">
-      <div class="today">今日<span>专注</span> <strong id="count">0</strong> 轮</div>
+      <button class="today" popovertarget="preferences" data-open="timing" title="查看最近 7 天的专注统计">今日<span>专注</span> <strong id="count">0</strong> 轮</button>
       <button class="tool" id="size-button" popovertarget="size-panel" aria-label="人物大小" title="人物大小">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="9" cy="6" r="3.4"/>
@@ -63,6 +89,11 @@
           <path class="off" d="M3 3l18 18"/>
         </svg>
       </button>
+      <button class="tool" id="settings" popovertarget="preferences" data-open="appearance" aria-label="海岸设置" title="海景、声音和计时">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>
+        </svg>
+      </button>
       <button id="fullscreen" class="tool" aria-label="进入全屏" title="进入全屏" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path class="expand" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
@@ -71,6 +102,31 @@
       </button>
     </div>
   </header>
+  <div id="preferences" popover role="dialog" aria-label="海岸设置">
+    <div class="panel-top">
+      <div class="panels" role="group" aria-label="设置类别">
+        <button aria-controls="appearance" aria-pressed="true">海景</button>
+        <button aria-controls="mixer" aria-pressed="false">声音</button>
+        <button aria-controls="timing" aria-pressed="false">计时</button>
+      </div>
+      <button class="tool" popovertarget="preferences" popovertargetaction="hide" aria-label="关闭设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </div>
+    <section id="appearance">
+      <h3>海岸时光</h3>
+      <div class="swatches" role="group" aria-label="海景时段">
+        <button data-light="dawn" aria-pressed="false">清晨</button>
+        <button data-light="day" aria-pressed="true">午后</button>
+        <button data-light="sunset" aria-pressed="false">黄昏</button>
+        <button data-light="night" aria-pressed="false">夜晚</button>
+      </div>
+      <label class="option"><span>跟随本地时间<small>按当前时段切换海景</small></span><input type="checkbox" id="auto-light" role="switch"></label>
+      <label class="option"><span>沉浸专注<small>专注时闲置 5 秒，只显示倒计时</small></span><input type="checkbox" id="auto-hide" role="switch" checked></label>
+    </section>
+    <section id="mixer" hidden></section>
+    <section id="timing" hidden></section>
+  </div>
   <main>
     <div class="modes" role="group" aria-label="计时模式">
       <button data-minutes="25" aria-pressed="true">专注</button>
@@ -102,6 +158,10 @@
     </div>
     <p id="message" role="status"></p>
   </main>
+  <button id="scenery" class="tool" aria-label="纯海景" title="纯海景 · H" aria-keyshortcuts="h">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+  </button>
+  <div id="hint" role="status"></div>
   <div class="ambience" role="group" aria-label="海岸环境声">
     <audio id="shore-audio" src="coast.mp3" loop preload="none"></audio>
     <button id="ambience-toggle" aria-pressed="false" aria-label="海岸声" title="播放海浪、海风和远处的海鸥声">
@@ -118,6 +178,9 @@
       <input type="range" id="shore-volume" aria-label="海岸声音量" min="0" max="100" value="25">
       <output for="shore-volume" id="volume-value">25%</output>
     </div>
+    <button id="mix-button" class="tool" popovertarget="preferences" data-open="mixer" aria-label="混音设置" title="分别调节海浪、海风和海鸥">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+    </button>
     <span role="status" id="audio-status"></span>
   </div>
 </body>

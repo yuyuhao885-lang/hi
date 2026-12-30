@@ -1,0 +1,60 @@
+#mixer {
+  color: #092e47;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#mixer .mix-heading, #mixer .mix-transport {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+#mixer h3 { margin: 0; font-size: 15px; font-weight: 600; }
+#mixer #mix-defaults { font-size: 13px; min-height: 32px; color: #006b76; }
+#mixer #mix-defaults:hover { text-decoration: underline; }
+#mixer .mix-layer {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 4.6em minmax(0,1fr) 2.8em;
+  gap: 10px;
+  min-height: 52px;
+}
+#mixer label { display: flex; align-items: center; gap: 7px; }
+#mixer label svg {
+  width: 21px;
+  fill: none;
+  stroke: #07676f;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+}
+#mixer input {
+  width: 100%;
+  margin: 0;
+  height: 36px;
+  cursor: pointer;
+  accent-color: #067682;
+  touch-action: pan-y;
+}
+#mixer output { font-size: 13px; color: #07676f; text-align: right; }
+#mixer .mix-transport {
+  border-top: 1px solid #0a47531c;
+  margin-top: 10px;
+  padding-top: 17px;
+}
+#mixer #mix-play {
+  background: #006b76;
+  color: white;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+}
+#mixer #mix-play:hover { background: #00525e; }
+#mixer #mix-play svg { width: 15px; fill: currentColor; }
+#mixer #mix-play[aria-pressed=false] .on { display: none; }
+#mixer #mix-level { color: #365c71; font-size: 13px; }
+#mixer p { font-size: 12px; line-height: 1.65; margin: 14px 0 0; color: #365c71; }
+#mixer :focus-visible { outline: 2px solid #067d85; outline-offset: 2px; box-shadow: none; }
+@media (max-height: 580px) {
+  #mixer .mix-layer { min-height: 40px; }
+  #mixer .mix-transport { padding-top: 10px; margin-top: 4px; }
+}

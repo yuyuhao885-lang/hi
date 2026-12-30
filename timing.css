@@ -1,0 +1,108 @@
+#timing {
+  color: #092e47;
+  font-variant-numeric: tabular-nums;
+}
+#timing .timing-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 28px;
+  font-size: 14px;
+}
+#timing h3 { margin: 0; font-size: 15px; font-weight: 600; }
+#timing h3 small {
+  margin-left: 3px;
+  color: #517185;
+  font-size: 12px;
+  font-weight: 400;
+}
+#default-minutes {
+  font-size: 13px;
+  color: #006b76;
+  min-height: 32px;
+}
+#default-minutes:hover { text-decoration: underline; }
+#timing .durations {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+#timing .stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #0b54672b;
+  border-radius: 21px;
+  background: #ffffffad;
+}
+#timing .stepper button {
+  color: #006b76;
+  font: 400 20px/1 "Segoe UI", sans-serif;
+  width: 38px;
+  height: 36px;
+}
+#timing .stepper button:hover { background: #0a768416; }
+#timing .stepper input {
+  appearance: textfield;
+  padding: 0;
+  border: none;
+  width: 46px;
+  height: 30px;
+  border-radius: 8px;
+  text-align: center;
+  color: inherit;
+  background: transparent;
+  font: 600 16px "Segoe UI", sans-serif;
+}
+#timing input::-webkit-inner-spin-button,
+#timing input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+#timing :focus-visible { outline: 2px solid #067d85; outline-offset: 1px; box-shadow: none; }
+#timing input:invalid { outline: 2px solid #b53b27; }
+#timing-note {
+  margin: 0 0 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #0a47531c;
+  color: #365c71;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#timing-note:not(:empty) { margin-top: 10px; }
+#week-total { color: #07676f; font-size: 13px; }
+#timing .week-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  text-align: center;
+  font-size: 12px;
+}
+#timing .week-bars li {
+  display: grid;
+  grid-template-rows: 18px 60px 20px 16px;
+  justify-items: center;
+  align-items: end;
+  color: #365c71;
+}
+#timing .week-bars li:last-child { color: #006b76; font-weight: 600; }
+#timing .week-bars small { color: #527182; font-size: 11px; font-weight: 400; }
+#timing .week-bars i {
+  position: relative;
+  width: 14px;
+  height: 54px;
+  border-radius: 5px;
+  background: #0c607412;
+}
+#timing .week-bars i::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--level);
+  border-radius: inherit;
+  background: #5198a9;
+}
+#timing .week-bars li:last-child i::after { background: #067682; }
+@media (max-height: 580px) {
+  #timing .durations { gap: 4px; margin-top: 4px; }
+  #timing .week-bars li { grid-template-rows: 16px 40px 18px 16px; }
+  #timing .week-bars i { height: 36px; }
+}
